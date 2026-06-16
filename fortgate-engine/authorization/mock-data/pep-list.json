@@ -1,0 +1,15 @@
+[
+  { "fullName": "Gabriel Fontaine Dubois", "position": "Minister of Finance", "country": "FR" },
+  { "fullName": "Amara Okonkwo Eze", "position": "Central Bank Governor", "country": "NG" },
+  { "fullName": "Lucas Almeida Ferreira", "position": "Senator", "country": "BR" },
+  { "fullName": "Sofia Marchetti Romano", "position": "Mayor of Capital City", "country": "IT" },
+  { "fullName": "Khalid bin Rashid Al Saud", "position": "Deputy Minister", "country": "SA" },
+  { "fullName": "Priya Sharma Nair", "position": "Supreme Court Judge", "country": "IN" },
+  { "fullName": "Andres Quintana Lopez", "position": "Ambassador", "country": "AR" },
+  { "fullName": "Wei Zhang Hao", "position": "Provincial Governor", "country": "CN" },
+  { "fullName": "Ingrid Larsen Berg", "position": "Defense Minister", "country": "NO" },
+  { "fullName": "Tariq Al-Mansour", "position": "State Oil Company CEO", "country": "QA" },
+  { "fullName": "Beatriz Cardoso Pinto", "position": "Member of Parliament", "country": "PT" },
+  { "fullName": "Viktor Hrytsenko Pavlov", "position": "Head of Customs Agency", "country": "UA" },
+  { "fullName": "Nadia Boutros Khoury", "position": "Presidential Advisor", "country": "EG" }
+]

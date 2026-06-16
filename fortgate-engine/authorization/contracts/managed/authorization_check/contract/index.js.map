@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "file": "index.js",
+  "sourceRoot": "../../../../../",
+  "sources": ["authorization/contracts/authorization_check.compact", "compiler/standard-library.compact"],
+  "names": [],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;EAQA;;;;;;;;;;;;;;;;MAmBA,AAAA,iBAUC;;OAAA;MAOD,AAAA,wBAgBC;;;;;cAhBuC,eAAsB;;;;;;;;;;;;;;;;;;yCAAtB,eAAsB;;;;;;;;;0DAAtB,eAAsB;;;OAgB7D;;;;;;;;GACA;EArDD;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;IASA;;;;;;;;;;yEAA8D;IAC9D;;;;;;;;;yEAAmC;;;;;;;GA2ClC;EC7DD,AAAA,kBAAA;oEAAA;;;EDsBA,AAAA,aAAgC;;0DAAhC,UAAgC;;;;;;;;;;;;;;GAAA;EAChC,AAAA,gBAAmC;;0DAAnC,aAAmC;;;;;;;;;;;;;;GAAA;EAInC,AAAA,oBAUC,CATC,QAAiB,EACjB,QAAe,EACf,WAAoB;mCAGlB,QAAM;;wEACL,QAAM;;;;;mCACP,WAAS;GAEZ;EAOD,AAAA,2BAgBC,4BAhBuC,eAAsB;UAItD,KAA4B;UAC5B,IAA8B;UAE9B,UAAkC,GAAd,eAAa;UAEjC,YAAiD,6BAAlB,KAAG,EAAE,UAAQ,EAAE,IAAE;IAGtD;;;;;;;;;;2HAA4B,KAAG;;;2HAAE,YAAU;;;wEAAvB;UACpB,KAAW;IAAX;;;;;;;;;;6FAAA,KAAW;;;;wEAAA;WAEJ,YAAU;GAClB;;;;;;;;;;;;;;;;IA3CD;;;;;uCAAA;;;;;;;;;;;;;;;;4GAA8D;;;;;;uCAA9D;;;;;;;;;;;;4GAA8D;;;;;;;;;;;;;;uCAA9D;;;;;;;;;;;;;;;4GAA8D;;;;;;;;;;;;;;uCAA9D;;;;;;;;;;;;;;;;;4GAA8D;;;;;;;;;KAAA;IAC9D;qCAAA;;;;;;;;;;;0GAAmC;KAAA;;;;;;;;;;EASnC,AAAA,iBAUC;;;;UATC,QAAiB;UACjB,QAAe;UACf,WAAoB;;;;;;;;;;;;;;;;;;;;;;+CAFpB,QAAiB,EACjB,QAAe,EACf,WAAoB;GAOrB;;;;"
+}

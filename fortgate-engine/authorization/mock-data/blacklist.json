@@ -1,0 +1,21 @@
+{
+  "blacklist": [
+    { "idNumber": "X1234567A", "fullName": "Marcus Drayton Cole", "reason": "Confirmed fraud — chargeback ring" },
+    { "idNumber": "P9988776B", "fullName": "Yelena Krupin", "reason": "Account takeover / identity theft" },
+    { "idNumber": "ID4455661C", "fullName": "Diego Salcedo Rivas", "reason": "Money laundering investigation" },
+    { "idNumber": "G7766554D", "fullName": "Aisha Bello Adamu", "reason": "Terrorism financing suspicion" },
+    { "idNumber": "K1029384E", "fullName": "Thomas Reinhardt", "reason": "Sanctioned business association" },
+    { "idNumber": "B5647382F", "fullName": "Liang Bo Chen", "reason": "Confirmed synthetic identity" },
+    { "idNumber": "M2233445G", "fullName": "Carmen Velasquez Ortega", "reason": "Repeat fraudulent applications" },
+    { "idNumber": "T8877665H", "fullName": "Pavel Novak Hruska", "reason": "Stolen document usage" },
+    { "idNumber": "R3344556J", "fullName": "Samuel Adeyemi Cole", "reason": "Court-ordered financial ban" },
+    { "idNumber": "Z6655443K", "fullName": "Farida Hassan Noor", "reason": "Confirmed mule account network" }
+  ],
+  "graylist": [
+    { "idNumber": "GL110022L", "fullName": "Oscar Mendoza Pena", "reason": "Multiple failed verifications" },
+    { "idNumber": "GL220033M", "fullName": "Hannah Whitfield", "reason": "High-risk jurisdiction, pending review" },
+    { "idNumber": "GL330044N", "fullName": "Rashid Karimov", "reason": "Document quality anomalies" },
+    { "idNumber": "GL440055P", "fullName": "Lucia Ferraro Conti", "reason": "Velocity flag — rapid re-application" },
+    { "idNumber": "GL550066Q", "fullName": "Kwame Mensah Owusu", "reason": "Partial adverse media match" }
+  ]
+}

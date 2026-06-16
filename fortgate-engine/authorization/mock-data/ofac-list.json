@@ -1,0 +1,16 @@
+[
+  { "id": "OFAC-1001", "fullName": "Ivan Petrov Volkov", "program": "SDN", "country": "RU" },
+  { "id": "OFAC-1002", "fullName": "Mariana Castillo Reyes", "program": "SDNTK", "country": "VE" },
+  { "id": "OFAC-1003", "fullName": "Hassan Al-Marri", "program": "SDGT", "country": "SY" },
+  { "id": "OFAC-1004", "fullName": "Dmitri Sokolov", "program": "SDN", "country": "RU" },
+  { "id": "OFAC-1005", "fullName": "Chen Wei Lung", "program": "NPWMD", "country": "KP" },
+  { "id": "OFAC-1006", "fullName": "Fatima Nabil Haddad", "program": "SDGT", "country": "LB" },
+  { "id": "OFAC-1007", "fullName": "Roberto Mendez Salazar", "program": "SDNTK", "country": "CO" },
+  { "id": "OFAC-1008", "fullName": "Yuki Tanaka Mori", "program": "SDN", "country": "JP" },
+  { "id": "OFAC-1009", "fullName": "Abubakar Mohammed Sani", "program": "SDGT", "country": "NG" },
+  { "id": "OFAC-1010", "fullName": "Elena Vasquez Torres", "program": "SDNTK", "country": "MX" },
+  { "id": "OFAC-1011", "fullName": "Sergei Morozov Bykov", "program": "SDN", "country": "RU" },
+  { "id": "OFAC-1012", "fullName": "Omar Khalil Rashid", "program": "SDGT", "country": "IR" },
+  { "id": "OFAC-1013", "fullName": "Natalia Kowalski", "program": "CYBER2", "country": "PL" },
+  { "id": "OFAC-1014", "fullName": "Carlos Aguilar Bravo", "program": "SDNTK", "country": "PA" }
+]

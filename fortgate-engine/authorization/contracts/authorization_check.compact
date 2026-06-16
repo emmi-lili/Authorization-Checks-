@@ -1,0 +1,61 @@
+// fortgate-authorization-check: anclaje ZK del resultado de los checks de
+// autorización (OFAC / black-gray list / PEP) en Midnight Network.
+//
+// Principio de privacidad de Midnight: la data sensible NUNCA sube a la
+// blockchain. Solo sube un commitment (hash) que demuestra que el check fue
+// ejecutado y cuál fue su resultado (PASS/FAIL). El userId y el timestamp viajan
+// como witnesses privados; on-chain solo queda su hash.
+
+pragma language_version >= 0.23;
+
+import CompactStandardLibrary;
+
+// Estado público on-chain.
+//   authorizationRecords: Map<userIdHash, commitment>
+//     - clave: hash(userId)  → NO se expone el userId en claro
+//     - valor: commitment = hash(userId || status || timestamp)
+//   recordCount: total de checks anclados (métrica pública).
+export ledger authorizationRecords: Map<Bytes<32>, Bytes<32>>;
+export ledger recordCount: Counter;
+
+// Datos privados provistos por el DApp (nunca van on-chain ni dentro de la prueba).
+// El connector entrega userId y timestamp ya hasheados a Bytes<32>.
+witness userIdHash(): Bytes<32>;
+witness timestampHash(): Bytes<32>;
+
+// commitment = hash(userIdHash || status || timestampHash)
+// status: true = PASS, false = FAIL/REVIEW.
+export pure circuit computeCommitment(
+  userId: Bytes<32>,
+  status: Boolean,
+  timestamp: Bytes<32>,
+): Bytes<32> {
+  return persistentHash<Vector<3, Bytes<32>>>([
+    userId,
+    (status as Field) as Bytes<32>,
+    timestamp,
+  ]);
+}
+
+// Registra el resultado de un check de autorización on-chain.
+//
+// overallStatus: argumento público (true = PASS). Es el único bit de resultado
+//   que se revela; ningún dato personal queda expuesto.
+// Devuelve el commitment para que el DApp lo guarde como proofCommitment.
+export circuit recordAuthorizationCheck(overallStatus: Boolean): Bytes<32> {
+  // Divulgación intencional: solo se exponen HASHES de los witnesses (nunca el
+  // userId/timestamp en claro). `disclose()` declara explícitamente que el hash
+  // del userId (clave del Map) y el commitment derivado pueden ir on-chain.
+  const uid = disclose(userIdHash());
+  const ts = disclose(timestampHash());
+
+  const d_status = disclose(overallStatus);
+
+  const commitment = computeCommitment(uid, d_status, ts);
+
+  // Clave del Map = hash(userId); evita publicar el userId en claro.
+  authorizationRecords.insert(uid, commitment);
+  recordCount.increment(1);
+
+  return commitment;
+}
