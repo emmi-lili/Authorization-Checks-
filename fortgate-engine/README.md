@@ -54,6 +54,20 @@ npm start -- '{"userId":"kyc-1","fullName":"Ivan Petrov Volkov","nationality":"R
 
 The sample above matches the OFAC list, so `overallStatus` will be `FAIL`.
 
+## Demo web (UI paso a paso)
+
+Front-end de demostración que muestra el flujo KYC en vivo: revisa OFAC → lista
+negra/gris → PEP → ancla la prueba ZK en Midnight, y muestra el veredicto final
+(APROBADO / RECHAZADO / REVISIÓN). Usa los mismos servicios del motor.
+
+```bash
+npm run web                      # http://localhost:4000 (anclaje simulado)
+MIDNIGHT_REAL=1 npm run web      # anclaje real en Midnight
+```
+
+Incluye identidades de ejemplo (botones) que disparan cada resultado: cliente
+legítimo, coincidencia OFAC, lista negra, PEP y lista gris.
+
 ## Run against a real Midnight node
 
 You need a running [proof server](https://docs.midnight.network/) and access to

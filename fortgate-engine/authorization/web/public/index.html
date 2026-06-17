@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fortgate ID — Verificación KYC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">F</div>
+          <div>
+            <h1>Fortgate ID</h1>
+            <p>Verificación KYC con prueba ZK en Midnight</p>
+          </div>
+        </div>
+        <div class="mode-pill" id="modePill">
+          <span class="dot"></span><span id="modeText">cargando…</span>
+        </div>
+      </header>
+
+      <section class="panel form-panel" id="formPanel">
+        <h2 class="panel-title">Datos del cliente</h2>
+        <div class="presets" id="presets"></div>
+
+        <div class="grid">
+          <label>
+            <span>Nombre completo</span>
+            <input id="fullName" type="text" autocomplete="off" />
+          </label>
+          <label>
+            <span>N.º de documento</span>
+            <input id="idNumber" type="text" autocomplete="off" />
+          </label>
+          <label>
+            <span>Nacionalidad (ISO-2)</span>
+            <input id="nationality" type="text" maxlength="2" autocomplete="off" />
+          </label>
+          <label>
+            <span>Fecha de nacimiento</span>
+            <input id="birthDate" type="date" autocomplete="off" />
+          </label>
+          <label class="full">
+            <span>ID del proceso KYC</span>
+            <input id="userId" type="text" autocomplete="off" />
+          </label>
+        </div>
+
+        <button class="run-btn" id="runBtn">
+          <span class="run-icon">▶</span> Iniciar verificación KYC
+        </button>
+      </section>
+
+      <section class="panel pipeline-panel" id="pipelinePanel" hidden>
+        <div class="progress-rail">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <ol class="steps" id="steps">
+          <li class="step" data-step="ofac">
+            <div class="step-icon"><span class="spinner"></span><span class="mark"></span></div>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>OFAC Screening</h3>
+                <span class="chip" data-chip>—</span>
+              </div>
+              <p class="step-desc">Cruce difuso de nombre contra la lista de sanciones.</p>
+              <p class="step-detail" data-detail></p>
+            </div>
+          </li>
+          <li class="step" data-step="list">
+            <div class="step-icon"><span class="spinner"></span><span class="mark"></span></div>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>Lista negra / gris</h3>
+                <span class="chip" data-chip>—</span>
+              </div>
+              <p class="step-desc">Coincidencia por documento y nombre exacto.</p>
+              <p class="step-detail" data-detail></p>
+            </div>
+          </li>
+          <li class="step" data-step="pep">
+            <div class="step-icon"><span class="spinner"></span><span class="mark"></span></div>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>PEP</h3>
+                <span class="chip" data-chip>—</span>
+              </div>
+              <p class="step-desc">Persona políticamente expuesta.</p>
+              <p class="step-detail" data-detail></p>
+            </div>
+          </li>
+          <li class="step" data-step="anchor">
+            <div class="step-icon"><span class="spinner"></span><span class="mark"></span></div>
+            <div class="step-body">
+              <div class="step-head">
+                <h3>Prueba ZK en Midnight</h3>
+                <span class="chip" data-chip>—</span>
+              </div>
+              <p class="step-desc">
+                Se ancla un commitment on-chain. Los datos personales NUNCA suben.
+              </p>
+              <p class="step-detail mono" data-detail></p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="verdict" id="verdict" hidden>
+          <div class="verdict-badge" id="verdictBadge"></div>
+          <div class="verdict-text">
+            <h2 id="verdictTitle"></h2>
+            <p id="verdictSub"></p>
+          </div>
+        </div>
+
+        <button class="reset-btn" id="resetBtn" hidden>↺ Nueva verificación</button>
+      </section>
+
+      <footer class="foot">
+        Demo · datos y listas simulados · anclaje ZK real/simulado en Midnight Network
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

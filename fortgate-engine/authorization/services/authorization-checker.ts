@@ -125,7 +125,7 @@ export async function runPEPCheck(user: UserInput): Promise<PEPResult> {
   };
 }
 
-function deriveOverallStatus(
+export function deriveOverallStatus(
   ofac: OFACResult,
   listCheck: ListCheckResult,
   pep: PEPResult,

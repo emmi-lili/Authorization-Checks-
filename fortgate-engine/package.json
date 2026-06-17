@@ -11,6 +11,7 @@
   "scripts": {
     "start": "node --import tsx authorization/index.ts",
     "run:check": "node --import tsx authorization/index.ts",
+    "web": "node --import tsx authorization/web/server.ts",
     "compact": "compact compile authorization/contracts/authorization_check.compact authorization/contracts/managed/authorization_check",
     "typecheck": "tsc --noEmit"
   },
@@ -28,12 +29,14 @@
     "@midnight-ntwrk/midnight-js-utils": "4.0.4",
     "@midnight-ntwrk/testkit-js": "4.0.4",
     "@midnight-ntwrk/wallet-sdk-facade": "3.0.0",
+    "express": "^4.21.2",
     "pino": "^9.0.0",
     "pino-pretty": "^13.0.0",
     "rxjs": "^7.8.2",
     "ws": "^8.14.2"
   },
   "devDependencies": {
+    "@types/express": "^4.17.21",
     "@types/node": "^22.0.0",
     "@types/ws": "^8.5.9",
     "tsx": "^4.19.4",
