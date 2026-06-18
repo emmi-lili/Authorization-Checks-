@@ -52,7 +52,7 @@ function parseUser(body: unknown): UserInput {
   ];
   for (const key of required) {
     if (typeof data[key] !== 'string' || (data[key] as string).trim() === '') {
-      throw new Error(`Campo faltante o inválido: ${key}`);
+      throw new Error(`Missing or invalid field: ${key}`);
     }
   }
   return data as unknown as UserInput;
@@ -73,7 +73,7 @@ function asyncRoute(
 const PRESETS = [
   {
     id: 'approved',
-    label: 'Cliente legítimo',
+    label: 'Legitimate customer',
     expected: 'PASS',
     user: {
       userId: 'kyc-7f3a9c12',
@@ -85,7 +85,7 @@ const PRESETS = [
   },
   {
     id: 'ofac',
-    label: 'Coincidencia OFAC',
+    label: 'OFAC match',
     expected: 'FAIL',
     user: {
       userId: 'kyc-ofac-01',
@@ -97,7 +97,7 @@ const PRESETS = [
   },
   {
     id: 'blacklist',
-    label: 'En lista negra',
+    label: 'Blacklisted',
     expected: 'FAIL',
     user: {
       userId: 'kyc-bl-01',
@@ -109,7 +109,7 @@ const PRESETS = [
   },
   {
     id: 'pep',
-    label: 'Persona Expuesta (PEP)',
+    label: 'Politically Exposed Person (PEP)',
     expected: 'REVIEW',
     user: {
       userId: 'kyc-pep-01',
@@ -121,7 +121,7 @@ const PRESETS = [
   },
   {
     id: 'graylist',
-    label: 'En lista gris',
+    label: 'Graylisted',
     expected: 'REVIEW',
     user: {
       userId: 'kyc-gl-01',
@@ -178,7 +178,7 @@ app.post(
     };
     const user = parseUser(body.user);
     if (!body.ofac || !body.listCheck || !body.pep) {
-      throw new Error('Faltan resultados de checks (ofac/listCheck/pep).');
+      throw new Error('Missing check results (ofac/listCheck/pep).');
     }
 
     const overallStatus = deriveOverallStatus(body.ofac, body.listCheck, body.pep);
@@ -198,8 +198,8 @@ app.post(
 
 app.listen(PORT, () => {
   const config = getDevnetConfig();
-  const mode = config.simulate ? 'SIMULADO (sin red)' : `REAL (${config.node})`;
-  console.log(`\n  Fortgate ID — demo KYC`);
-  console.log(`  Modo de anclaje: ${mode}`);
-  console.log(`  Abre:  http://localhost:${PORT}\n`);
+  const mode = config.simulate ? 'SIMULATED (offline)' : `REAL (${config.node})`;
+  console.log(`\n  Fortgate ID — KYC demo`);
+  console.log(`  Anchoring mode: ${mode}`);
+  console.log(`  Open:  http://localhost:${PORT}\n`);
 });

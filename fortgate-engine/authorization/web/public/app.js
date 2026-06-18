@@ -17,7 +17,7 @@ async function api(path, body) {
     body: JSON.stringify(body),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Error de red');
+  if (!res.ok) throw new Error(data.error || 'Network error');
   return data;
 }
 
@@ -44,7 +44,7 @@ function startStep(name) {
   const el = stepEl(name);
   el.classList.add('active');
   el.classList.remove('done', 'pass', 'fail', 'review');
-  el.querySelector('[data-chip]').textContent = 'analizando…';
+  el.querySelector('[data-chip]').textContent = 'checking…';
 }
 
 function finishStep(name, outcome, chipText, detail) {
@@ -102,8 +102,8 @@ async function run() {
       statusOutcome(ofac.status),
       ofac.status,
       ofac.matchedEntry
-        ? `Coincidencia: ${ofac.matchedEntry} · score ${ofac.matchScore}/100`
-        : `Sin coincidencias · score ${ofac.matchScore}/100`,
+        ? `Match: ${ofac.matchedEntry} · score ${ofac.matchScore}/100`
+        : `No matches · score ${ofac.matchScore}/100`,
     );
     setProgress(25);
 
@@ -117,15 +117,15 @@ async function run() {
         ? 'review'
         : 'pass';
     const listChip = listCheck.blacklisted
-      ? 'LISTA NEGRA'
+      ? 'BLACKLISTED'
       : listCheck.graylisted
-        ? 'LISTA GRIS'
-        : 'LIMPIO';
+        ? 'GRAYLISTED'
+        : 'CLEAR';
     finishStep(
       'list',
       listOutcome,
       listChip,
-      listCheck.matchedEntry ? `Coincidencia: ${listCheck.matchedEntry}` : 'Sin coincidencias',
+      listCheck.matchedEntry ? `Match: ${listCheck.matchedEntry}` : 'No matches',
     );
     setProgress(50);
 
@@ -136,8 +136,8 @@ async function run() {
     finishStep(
       'pep',
       pep.isPEP ? 'review' : 'pass',
-      pep.isPEP ? 'ES PEP' : 'NO PEP',
-      pep.isPEP ? `${pep.matchedEntry} · riesgo ${pep.riskLevel}` : 'No es persona expuesta',
+      pep.isPEP ? 'PEP' : 'NOT PEP',
+      pep.isPEP ? `${pep.matchedEntry} · risk ${pep.riskLevel}` : 'Not a politically exposed person',
     );
     setProgress(75);
 
@@ -148,7 +148,7 @@ async function run() {
     finishStep(
       'anchor',
       'pass',
-      'ANCLADO',
+      'ANCHORED',
       `commitment: ${result.proofCommitment}\ntx: ${result.midnightTxHash}`,
     );
     setProgress(100);
@@ -167,12 +167,12 @@ function showVerdict(status) {
   const outcome = statusOutcome(status);
   v.className = 'verdict ' + outcome;
   const map = {
-    pass: { icon: '✓', title: 'APROBADO', sub: 'El cliente pasó todos los controles. Acceso concedido.' },
-    fail: { icon: '✕', title: 'RECHAZADO', sub: 'Coincidencia en sanciones o lista negra. Acceso denegado.' },
+    pass: { icon: '✓', title: 'APPROVED', sub: 'Customer passed all checks. Access granted.' },
+    fail: { icon: '✕', title: 'REJECTED', sub: 'Sanctions or blacklist match. Access denied.' },
     review: {
       icon: '!',
-      title: 'REVISIÓN MANUAL',
-      sub: 'Señales de riesgo detectadas. Requiere revisión de un analista.',
+      title: 'MANUAL REVIEW',
+      sub: 'Risk signals detected. Requires analyst review.',
     },
   };
   $('#verdictBadge').textContent = map[outcome].icon;
@@ -194,10 +194,10 @@ async function init() {
   // Mode pill
   try {
     const mode = await (await fetch('/api/mode')).json();
-    $('#modeText').textContent = mode.simulate ? 'Anclaje simulado' : 'Midnight (real)';
+    $('#modeText').textContent = mode.simulate ? 'Simulated anchoring' : 'Midnight (real)';
     if (!mode.simulate) $('#modePill').classList.add('real');
   } catch {
-    $('#modeText').textContent = 'desconocido';
+    $('#modeText').textContent = 'unknown';
   }
 
   // Presets
